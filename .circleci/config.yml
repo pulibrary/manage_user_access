@@ -1,0 +1,36 @@
+version: 2.1
+
+jobs:
+  test:
+    docker:
+      # Match the jruby-jars version ArchivesSpace ships (4.2.1: 9.4.9.0).
+      - image: jruby:9.4.9.0
+    resource_class: small
+    steps:
+      - checkout
+      - run: gem install rspec -v '~> 3.13' --no-document
+      - run: rspec
+  rubocop:
+    docker:
+      - image: cimg/ruby:3.4.2
+    resource_class: small
+    steps:
+      - checkout
+      - run: gem install rubocop -v '~> 1.93' --no-document
+      - run: gem install rubocop-rspec -v '~> 3.10' --no-document
+      - run: rubocop
+  semgrep:
+    docker:
+      - image: returntocorp/semgrep
+    steps:
+      - checkout
+      - run:
+          name: Check code against community-provided semgrep rules
+          command: semgrep ci --config auto
+
+workflows:
+  build_and_test:
+    jobs:
+      - test
+      - rubocop
+      - semgrep

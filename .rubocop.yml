@@ -1,0 +1,28 @@
+plugins:
+  - rubocop-rspec
+
+AllCops:
+  # ArchivesSpace 4.x runs on JRuby 9.4, which implements Ruby 3.1.
+  TargetRubyVersion: 3.1
+  NewCops: enable
+  SuggestExtensions: false
+
+# The grid specs build small inline fixtures; these limits match aspace_helpers,
+# where the plugin started.
+RSpec/ExampleLength:
+  Max: 8
+
+RSpec/MultipleExpectations:
+  Max: 2
+
+# Controller actions that call the ArchivesSpace backend and set flash
+# messages run a little over the defaults.
+Metrics/AbcSize:
+  Max: 22
+
+Metrics/MethodLength:
+  Max: 15
+
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
